@@ -105,11 +105,10 @@ def load_database():
         "vector_db",
     )
 
-    if not os.path.exists(database_path):
-        raise RuntimeError(
-            f"The vector database folder was not found: "
-            f"{database_path}"
-        )
+    os.makedirs(
+    database_path,
+    exist_ok=True,
+   )
 
     client = chromadb.PersistentClient(
         path=database_path
